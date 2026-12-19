@@ -34,20 +34,20 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="flex-1 p-4 md:p-6 space-y-4 md:space-y-6">
+    <div className="flex-1 p-4 md:p-6 space-y-5 md:space-y-7">
       {/* Welcome */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-[#1A1A1A] to-[#333333] rounded-2xl p-5 md:p-7">
         <div>
-          <h1 className="text-2xl font-bold">
-            Welcome back{user?.name ? `, ${user.name}` : ""}
+          <h1 className="text-2xl font-bold text-white">
+            Welcome back{user?.name ? `, ${user.name}` : ""} 👋
           </h1>
-          <p className="text-muted text-sm mt-1">
+          <p className="text-white/60 text-sm mt-1">
             Here&apos;s your financial overview
           </p>
         </div>
         <Link
           href="/chat"
-          className="btn-primary flex items-center gap-2"
+          className="inline-flex items-center gap-2 bg-white text-[#1A1A1A] font-medium text-sm px-4 py-2.5 rounded-full hover:bg-white/90 transition-colors"
         >
           <MessageSquare className="w-4 h-4" />
           Chat with AI
@@ -58,6 +58,9 @@ export default function DashboardPage() {
       <StatsCards
         totalIncome={dashboard?.month_income ?? 0}
         totalExpense={dashboard?.month_expense ?? 0}
+        yearExpense={transactions
+          .filter((t) => t.transaction_type === "expense" && new Date(t.transaction_date).getFullYear() === new Date().getFullYear())
+          .reduce((sum, t) => sum + t.amount, 0)}
         balance={dashboard?.balance ?? 0}
         transactionCount={dashboard?.transaction_count ?? 0}
         budget={dashboard?.budget}

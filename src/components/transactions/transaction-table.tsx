@@ -110,8 +110,8 @@ export default function TransactionTable({
                       : "text-danger"
                   }`}
                 >
-                  {t.transaction_type === "income" ? "+" : "-"}$
-                  {t.amount.toFixed(2)}
+                  {t.transaction_type === "income" ? "+" : "-"}₹
+                  {t.amount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
                 </span>
               </td>
             </tr>

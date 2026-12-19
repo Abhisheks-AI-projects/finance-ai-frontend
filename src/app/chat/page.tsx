@@ -174,8 +174,8 @@ export default function ChatPage() {
       }
     }
 
-    // Update URL without triggering full navigation
-    window.history.replaceState(null, "", `/chat/${threadId}`);
+    // Navigate to thread page so ThreadPage component mounts
+    router.replace(`/chat/${threadId}`);
 
     if (messageId) {
       triggerAIResponse(messageId, threadId);

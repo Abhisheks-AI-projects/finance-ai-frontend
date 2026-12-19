@@ -15,10 +15,7 @@ import {
 } from "lucide-react";
 import { clsx } from "clsx";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import {
-  fetchThreads,
-  clearThread,
-} from "@/store/slices/threadSlice";
+import { fetchThreads, clearThread } from "@/store/slices/threadSlice";
 import { useAuthReady } from "@/components/auth-sync";
 import { useMobileNav } from "./mobile-nav-context";
 
@@ -32,9 +29,7 @@ export default function Sidebar() {
   const { user } = useUser();
   const dispatch = useAppDispatch();
   const authReady = useAuthReady();
-  const { threads, threadsLoading } = useAppSelector(
-    (state) => state.thread
-  );
+  const { threads, threadsLoading } = useAppSelector((state) => state.thread);
   const { isOpen, close } = useMobileNav();
 
   const { isSignedIn } = useAuth();
@@ -63,9 +58,14 @@ export default function Sidebar() {
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
             <TrendingUp className="w-5 h-5 text-white" />
           </div>
-          <span className="text-base font-semibold text-foreground">Finance AI</span>
+          <span className="text-base font-semibold text-foreground">
+            Finance AI
+          </span>
         </div>
-        <button onClick={close} className="md:hidden p-1 text-muted hover:text-foreground">
+        <button
+          onClick={close}
+          className="md:hidden p-1 text-muted hover:text-foreground"
+        >
           <X className="w-5 h-5" />
         </button>
       </div>
@@ -80,7 +80,7 @@ export default function Sidebar() {
           <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
             <Plus className="w-3.5 h-3.5" strokeWidth={3} />
           </span>
-          Start new chat
+          Start New Chat
         </Link>
       </div>
 
@@ -99,7 +99,7 @@ export default function Sidebar() {
                 "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                 isActive
                   ? "bg-primary/10 text-primary"
-                  : "text-muted hover:bg-secondary hover:text-foreground"
+                  : "text-muted hover:bg-secondary hover:text-foreground",
               )}
             >
               <item.icon className="w-5 h-5" />
@@ -131,7 +131,7 @@ export default function Sidebar() {
                     "flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors group",
                     isActive
                       ? "bg-primary/10 text-primary font-medium"
-                      : "text-muted hover:bg-secondary hover:text-foreground"
+                      : "text-muted hover:bg-secondary hover:text-foreground",
                   )}
                 >
                   <MessageSquare className="w-4 h-4 shrink-0" />
@@ -139,7 +139,12 @@ export default function Sidebar() {
                     <span className="truncate">
                       {thread.title || "New Chat"}
                     </span>
-                    <span className={clsx("text-[10px] font-normal", isActive ? "text-primary/60" : "text-foreground/50")}>
+                    <span
+                      className={clsx(
+                        "text-[10px] font-normal",
+                        isActive ? "text-primary/60" : "text-foreground/50",
+                      )}
+                    >
                       {new Date(thread.created_at).toLocaleString("en-IN", {
                         day: "numeric",
                         month: "short",
@@ -155,22 +160,25 @@ export default function Sidebar() {
             })}
           </div>
         ) : (
-          <p className="text-xs text-muted/50 text-center py-6">
-            No chats yet
-          </p>
+          <p className="text-xs text-muted/50 text-center py-6">No chats yet</p>
         )}
       </div>
 
       {/* User */}
       <div className="p-4 border-t border-border shrink-0">
-        <div className="flex items-center gap-3 cursor-pointer" onClick={(e) => {
-          const btn = e.currentTarget.querySelector('button');
-          if (btn) btn.click();
-        }}>
+        <div
+          className="flex items-center gap-3 cursor-pointer"
+          onClick={(e) => {
+            const btn = e.currentTarget.querySelector("button");
+            if (btn) btn.click();
+          }}
+        >
           <div className="shrink-0 w-10 h-10 flex items-center justify-center">
             <UserButton />
           </div>
-          <span className="text-sm text-foreground font-medium truncate">{user?.fullName || user?.firstName || "Account"}</span>
+          <span className="text-sm text-foreground font-medium truncate">
+            {user?.fullName || user?.firstName || "Account"}
+          </span>
         </div>
       </div>
     </>
@@ -179,7 +187,10 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-56 h-screen sticky top-0 bg-secondary flex-col" style={{ boxShadow: "1px 0 3px rgba(0,0,0,0.07)" }}>
+      <aside
+        className="hidden md:flex w-56 h-screen sticky top-0 bg-secondary flex-col"
+        style={{ boxShadow: "1px 0 3px rgba(0,0,0,0.07)" }}
+      >
         {sidebarContent}
       </aside>
 

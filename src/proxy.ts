@@ -1,9 +1,7 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
-const isPublicRoute = createRouteMatcher(["/"]);
-
-export default clerkMiddleware(async (auth, request) => {
+export const proxy = clerkMiddleware(async (auth, request) => {
   const { userId } = await auth();
 
   // Redirect signed-in users away from landing page to home
@@ -22,13 +20,6 @@ export default clerkMiddleware(async (auth, request) => {
   }
   if (request.nextUrl.pathname.startsWith("/dashboard/chat")) {
     return NextResponse.redirect(new URL("/chat", request.url));
-  }
-
-  // Protect non-public routes
-  if (!isPublicRoute(request)) {
-    await auth.protect({
-      unauthenticatedUrl: new URL("/", request.url).toString(),
-    });
   }
 });
 
