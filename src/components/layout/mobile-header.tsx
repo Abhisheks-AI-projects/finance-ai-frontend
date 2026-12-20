@@ -11,7 +11,7 @@ export default function MobileHeader({ title }: MobileHeaderProps) {
   const { open } = useMobileNav();
 
   return (
-    <header className="h-14 flex md:hidden items-center px-4 shrink-0 bg-background z-20" style={{ boxShadow: "0px 1px 4px rgba(0,0,0,0.03)" }}>
+    <header className="h-14 flex md:hidden items-center px-4 shrink-0 bg-background relative" style={{ boxShadow: "0px 1px 4px rgba(0,0,0,0.03)" }}>
       <button onClick={open} className="p-1.5 text-foreground z-10">
         <Menu className="w-5 h-5" strokeWidth={2.5} />
       </button>
