@@ -17,16 +17,15 @@ interface ChatMessageProps {
 
 const markdownComponents: Components = {
   table: ({ children }) => (
-    <div className="table-scroll-thin" style={{ overflowX: "auto", margin: "12px 0", WebkitOverflowScrolling: "touch" }}>
+    <div className="table-scroll-thin" style={{ overflowX: "auto", margin: "12px 0", maxWidth: "calc(100vw - 3rem)" }}>
       <table
         style={{
-          width: "100%",
           borderCollapse: "collapse",
           fontSize: "14px",
           border: "1px solid #E5E5E5",
           borderRadius: "8px",
           overflow: "hidden",
-          minWidth: "480px",
+          whiteSpace: "nowrap",
         }}
       >
         {children}

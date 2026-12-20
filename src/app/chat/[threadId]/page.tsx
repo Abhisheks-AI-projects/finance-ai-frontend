@@ -177,7 +177,7 @@ export default function ThreadPage() {
         {messages.length === 0 && !streaming ? (
           <div className="flex-1" />
         ) : (
-          <div className="max-w-3xl mx-auto py-4">
+          <div className="max-w-3xl mx-auto py-4 overflow-hidden">
             {messages.map((msg) => (
               <ChatMessage
                 key={msg.message_id}
