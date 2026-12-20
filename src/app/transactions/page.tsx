@@ -48,32 +48,32 @@ export default function TransactionsPage() {
   return (
     <div className="flex-1 flex flex-col min-h-0 p-4 md:p-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+      <div className="flex flex-row items-center justify-between gap-2 md:gap-3 shrink-0">
         <div>
-          <h1 className="text-2xl font-bold">Transactions</h1>
-          <p className="text-muted text-sm mt-1">
+          <h1 className="text-lg md:text-2xl font-bold">Transactions</h1>
+          <p className="text-muted text-xs md:text-sm mt-0.5 md:mt-1">
             View and filter all your transactions
           </p>
         </div>
         <Link
           href="/chat"
-          className="btn-secondary flex items-center gap-2"
+          className="inline-flex items-center gap-1.5 md:gap-2 text-xs md:text-sm font-medium px-3 md:px-5 py-1.5 md:py-2.5 rounded-lg md:rounded-xl bg-white border border-border hover:bg-secondary transition-colors shrink-0"
         >
-          <MessageSquare className="w-4 h-4" />
+          <MessageSquare className="w-3.5 h-3.5 md:w-4 md:h-4" />
           Add via Chat
         </Link>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 mt-4 md:mt-6 shrink-0">
-        <div className="flex items-center gap-2 text-sm text-muted">
-          <Filter className="w-4 h-4" />
+      <div className="flex flex-wrap items-center gap-2 md:gap-3 mt-3 md:mt-6 shrink-0">
+        <div className="flex items-center gap-1.5 md:gap-2 text-xs md:text-sm text-muted">
+          <Filter className="w-3.5 h-3.5 md:w-4 md:h-4" />
           Filters:
         </div>
         <select
           value={filterType}
           onChange={(e) => setFilterType(e.target.value)}
-          className="bg-secondary border border-border rounded-lg pl-3 pr-10 py-2 text-sm appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23666%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-size-[12px] bg-position-[right_12px_center] bg-no-repeat focus:outline-none focus:ring-2 focus:ring-primary/50"
+          className="bg-secondary border border-border rounded-lg pl-2.5 md:pl-3 pr-8 md:pr-10 py-1.5 md:py-2 text-xs md:text-sm appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23666%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-size-[12px] bg-position-[right_12px_center] bg-no-repeat focus:outline-none focus:ring-2 focus:ring-primary/50"
         >
           <option value="all">All Types</option>
           <option value="income">Income</option>
@@ -83,7 +83,7 @@ export default function TransactionsPage() {
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value)}
-            className="bg-secondary border border-border rounded-lg pl-3 pr-10 py-2 text-sm appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23666%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-size-[12px] bg-position-[right_12px_center] bg-no-repeat focus:outline-none focus:ring-2 focus:ring-primary/50"
+            className="bg-secondary border border-border rounded-lg pl-2.5 md:pl-3 pr-8 md:pr-10 py-1.5 md:py-2 text-xs md:text-sm appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23666%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-size-[12px] bg-position-[right_12px_center] bg-no-repeat focus:outline-none focus:ring-2 focus:ring-primary/50"
           >
             <option value="all">All Categories</option>
             {categories.map((cat) => (

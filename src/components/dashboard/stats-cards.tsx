@@ -1,6 +1,7 @@
 "use client";
 
 import { TrendingUp, TrendingDown, Wallet, Activity, Target } from "lucide-react";
+import { clsx } from "clsx";
 
 interface Budget {
   id: string;
@@ -60,6 +61,7 @@ export default function StatsCards({
       icon: Wallet,
       iconColor: "#ef4444",
       iconBg: "rgba(239,68,68,0.08)",
+      mobileHidden: true,
     },
     {
       label: "Transactions",
@@ -67,6 +69,7 @@ export default function StatsCards({
       icon: Activity,
       iconColor: "#6B7280",
       iconBg: "rgba(107,114,128,0.08)",
+      mobileHidden: true,
     },
   ];
 
@@ -75,19 +78,19 @@ export default function StatsCards({
       {stats.map((stat, i) => (
         <div
           key={stat.label}
-          className="group bg-card border border-border rounded-2xl p-5 hover:border-border/80 transition-all duration-200 hover:shadow-[0_2px_12px_rgba(0,0,0,0.04)]"
+          className={clsx("group bg-card border border-border rounded-xl md:rounded-2xl p-3 md:p-5 hover:border-border/80 transition-all duration-200 hover:shadow-[0_2px_12px_rgba(0,0,0,0.04)]", "mobileHidden" in stat && stat.mobileHidden && "hidden sm:block")}
           style={{ animationDelay: `${i * 50}ms` }}
         >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-medium text-muted uppercase tracking-wider">{stat.label}</span>
+          <div className="flex items-center justify-between mb-2 md:mb-3">
+            <span className="text-[10px] md:text-[11px] font-medium text-muted uppercase tracking-wider">{stat.label}</span>
             <div
-              className="w-9 h-9 rounded-lg flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
+              className="w-7 h-7 md:w-9 md:h-9 rounded-lg flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
               style={{ background: stat.iconBg }}
             >
-              <stat.icon className="w-[18px] h-[18px]" style={{ color: stat.iconColor }} />
+              <stat.icon className="w-3.5 h-3.5 md:w-[18px] md:h-[18px]" style={{ color: stat.iconColor }} />
             </div>
           </div>
-          <p className="text-[22px] font-bold tracking-tight text-foreground tabular-nums">{stat.value}</p>
+          <p className="text-base md:text-[22px] font-bold tracking-tight text-foreground tabular-nums">{stat.value}</p>
           {"sub" in stat && stat.sub && (
             <p className="text-[10px] text-muted mt-1">{stat.sub}</p>
           )}

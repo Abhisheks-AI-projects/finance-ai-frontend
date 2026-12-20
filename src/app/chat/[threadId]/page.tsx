@@ -186,11 +186,11 @@ export default function ThreadPage() {
               />
             ))}
             {streaming && !streamingContent && (
-              <div className="flex items-center gap-3 px-4 py-3">
-                <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
-                  <AiIcon size={18} animated />
+              <div className="flex items-center gap-2 md:gap-3 px-4 py-2 md:py-3">
+                <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+                  <AiIcon size={14} className="md:w-4.5! md:h-4.5!" animated />
                 </div>
-                <span className="text-sm text-muted flex items-center gap-2">
+                <span className="text-xs md:text-sm text-muted flex items-center gap-1.5">
                   Analysing <DotsLoader />
                 </span>
               </div>

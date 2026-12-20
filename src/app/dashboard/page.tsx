@@ -90,7 +90,7 @@ export default function DashboardPage() {
     <div className="flex-1 p-4 md:p-6 space-y-5 md:space-y-7 overflow-auto">
       {/* Welcome */}
       <div
-        className="relative overflow-hidden rounded-2xl p-5 md:p-7"
+        className="relative overflow-hidden rounded-xl md:rounded-2xl p-3.5 md:p-7"
         style={{
           background: "linear-gradient(135deg, #ffedd5, #fff7ed, #fffbf5)",
         }}
@@ -100,7 +100,7 @@ export default function DashboardPage() {
             <p className="text-xs font-medium mb-1" style={{ color: "#c2410c" }}>
               {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}
             </p>
-            <h1 className="text-xl md:text-2xl font-bold" style={{ color: "#9a3412" }}>
+            <h1 className="text-lg md:text-2xl font-bold" style={{ color: "#9a3412" }}>
               Welcome back{user?.name ? `, ${user.name}` : ""}
             </h1>
             <p className="text-sm mt-1" style={{ color: "#c2410c" }}>
@@ -109,7 +109,7 @@ export default function DashboardPage() {
           </div>
           <Link
             href="/chat"
-            className="inline-flex items-center gap-2 bg-white font-medium text-sm px-5 py-2.5 rounded-full transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex items-center justify-center w-full sm:w-auto gap-1.5 md:gap-2 bg-white font-medium text-xs md:text-sm px-3.5 md:px-5 py-2 md:py-2.5 rounded-full transition-all hover:scale-[1.02] active:scale-[0.98]"
             style={{
               color: "#f97316",
               border: "1.5px solid #f97316",

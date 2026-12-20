@@ -17,19 +17,21 @@ interface ChatMessageProps {
 
 const markdownComponents: Components = {
   table: ({ children }) => (
-    <table
-      style={{
-        width: "100%",
-        borderCollapse: "collapse",
-        margin: "12px 0",
-        fontSize: "14px",
-        border: "1px solid #E5E5E5",
-        borderRadius: "8px",
-        overflow: "hidden",
-      }}
-    >
-      {children}
-    </table>
+    <div className="table-scroll-thin" style={{ overflowX: "auto", margin: "12px 0", WebkitOverflowScrolling: "touch" }}>
+      <table
+        style={{
+          width: "100%",
+          borderCollapse: "collapse",
+          fontSize: "14px",
+          border: "1px solid #E5E5E5",
+          borderRadius: "8px",
+          overflow: "hidden",
+          minWidth: "480px",
+        }}
+      >
+        {children}
+      </table>
+    </div>
   ),
   thead: ({ children }) => (
     <thead style={{ background: "#F9F9F9" }}>{children}</thead>
@@ -56,7 +58,7 @@ const markdownComponents: Components = {
       {children}
     </td>
   ),
-  p: ({ children }) => <p style={{ margin: "6px 0" }}>{children}</p>,
+  p: ({ children }) => <p className="my-[3px] md:my-[6px]">{children}</p>,
   ul: ({ children }) => (
     <ul style={{ margin: "6px 0", paddingLeft: "20px", listStyleType: "disc" }}>
       {children}
@@ -100,13 +102,13 @@ export default function ChatMessage({
   return (
     <div
       className={clsx(
-        "flex gap-3 px-4 py-3",
+        "flex gap-2 md:gap-3 px-2 md:px-4 py-1.5 md:py-3",
         type === MESSAGE_TYPE.USER ? "justify-end" : "justify-start",
       )}
     >
       {type === MESSAGE_TYPE.AI && (
-        <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-0.5">
-          <AiIcon size={18} animated={isStreaming} />
+        <div className="w-6 h-6 md:w-8 md:h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-0.5">
+          <AiIcon size={14} className="md:w-4.5! md:h-4.5!" animated={isStreaming} />
         </div>
       )}
 
@@ -115,7 +117,7 @@ export default function ChatMessage({
           "rounded-2xl px-4 py-3 text-[15px] leading-[22px] border",
           type === MESSAGE_TYPE.USER
             ? "max-w-[85%] md:max-w-[70%] bg-user-bubble border-border text-foreground rounded-br-md"
-            : "w-full bg-transparent border-0 text-foreground !p-0",
+            : "min-w-0 w-full bg-transparent border-0 text-foreground !p-0 overflow-hidden",
         )}
       >
         {type === MESSAGE_TYPE.AI ? (

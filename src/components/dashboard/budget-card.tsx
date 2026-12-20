@@ -23,17 +23,17 @@ export default function BudgetCard({ budget }: { budget: Budget }) {
   const barColor = isOverBudget ? "#ef4444" : isWarning ? "#f59e0b" : "#10b981";
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 md:p-6">
-      <div className="flex items-center justify-between mb-5">
-        <div className="flex items-center gap-3">
+    <div className="bg-card border border-border rounded-xl md:rounded-2xl p-3.5 md:p-6">
+      <div className="flex items-center justify-between mb-3 md:mb-5">
+        <div className="flex items-center gap-2 md:gap-3">
           <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center"
+            className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center"
             style={{ background: "rgba(249,115,22,0.1)" }}
           >
-            <Target className="w-5 h-5" style={{ color: "#f97316" }} />
+            <Target className="w-4 h-4 md:w-5 md:h-5" style={{ color: "#f97316" }} />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-foreground">
+            <h2 className="text-sm md:text-base font-semibold text-foreground">
               {new Date(budget.start_date).toLocaleDateString("en-IN", { month: "long" })} Budget
             </h2>
             <p className="text-[11px] text-muted">
@@ -42,7 +42,7 @@ export default function BudgetCard({ budget }: { budget: Budget }) {
           </div>
         </div>
         <div className="text-right">
-          <p className="text-xl md:text-2xl font-bold tabular-nums">
+          <p className="text-base md:text-2xl font-bold tabular-nums">
             ₹{budget.amount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
           </p>
           <p className="text-[11px] text-muted">Total Budget</p>

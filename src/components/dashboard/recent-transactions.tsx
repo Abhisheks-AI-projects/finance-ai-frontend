@@ -31,9 +31,9 @@ export default function RecentTransactions({
   }
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-5 md:p-6">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-base font-semibold">Recent Transactions</h2>
+    <div className="bg-card border border-border rounded-xl md:rounded-2xl p-3.5 md:p-6">
+      <div className="flex items-center justify-between mb-3 md:mb-4">
+        <h2 className="text-sm md:text-base font-semibold">Recent Transactions</h2>
         <Link
           href="/transactions"
           className="text-xs font-medium text-muted hover:text-foreground flex items-center gap-1 transition-colors"
@@ -50,9 +50,9 @@ export default function RecentTransactions({
               key={t.id}
               className="flex items-center justify-between py-3.5 first:pt-0 last:pb-0"
             >
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 md:gap-3">
                 <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                  className="w-7 h-7 md:w-9 md:h-9 rounded-lg flex items-center justify-center shrink-0"
                   style={{
                     background: isIncome ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.08)",
                   }}
@@ -64,8 +64,8 @@ export default function RecentTransactions({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium capitalize truncate">{t.category}</p>
-                  <p className="text-[11px] text-muted mt-0.5 truncate">
+                  <p className="text-xs md:text-sm font-medium capitalize truncate">{t.category}</p>
+                  <p className="text-[10px] md:text-[11px] text-muted mt-0.5 truncate">
                     {t.description ||
                       new Date(t.transaction_date).toLocaleDateString("en-IN", {
                         day: "numeric",
@@ -76,7 +76,7 @@ export default function RecentTransactions({
                 </div>
               </div>
               <span
-                className="text-sm font-semibold tabular-nums shrink-0 ml-3"
+                className="text-xs md:text-sm font-semibold tabular-nums shrink-0 ml-2 md:ml-3"
                 style={{ color: isIncome ? "#10b981" : "#ef4444" }}
               >
                 {isIncome ? "+" : "-"}₹
