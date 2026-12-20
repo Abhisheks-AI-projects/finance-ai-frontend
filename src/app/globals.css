@@ -226,6 +226,13 @@ body {
   .dot-1 { animation: dot-pulse 0.8s ease-in-out infinite; }
   .dot-2 { animation: dot-pulse 0.8s ease-in-out 0.15s infinite; }
   .dot-3 { animation: dot-pulse 0.8s ease-in-out 0.3s infinite; }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Thin scrollbar for table horizontal scroll */

@@ -27,6 +27,9 @@ export function useViewportHeight(): RefObject<HTMLDivElement | null> {
     };
 
     const update = () => {
+      // Ignore zoom — only respond to keyboard (scale stays ~1)
+      if (vv.scale > 1.01) return;
+
       // Keyboard is open if viewport shrunk significantly (>100px)
       keyboardOpenRef.current = vv.height < fullHeight - 100;
 

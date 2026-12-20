@@ -118,7 +118,7 @@ export default function Sidebar() {
       </nav>
 
       {/* Chat History */}
-      <div className="flex-1 overflow-y-auto px-3 py-2">
+      <div className="flex-1 overflow-y-auto scrollbar-hide px-3 py-2">
         {threadsLoading && threads.length === 0 ? (
           <div className="space-y-0.5">
             <p className="text-[11px] font-medium text-muted uppercase tracking-wider px-3 py-2">
