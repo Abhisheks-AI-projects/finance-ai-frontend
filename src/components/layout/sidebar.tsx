@@ -81,9 +81,9 @@ export default function Sidebar() {
       {/* New Chat Button */}
       <div className="px-3 pt-3 pb-1 shrink-0">
         <Link
-          href="/chat"
+          href="/home"
           onClick={handleNewChat}
-          className="btn-primary flex items-center gap-2 w-full !pl-3"
+          className="btn-primary flex items-center gap-2 w-full pl-3!"
         >
           <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
             <Plus className="w-3.5 h-3.5" strokeWidth={3} />
@@ -181,7 +181,7 @@ export default function Sidebar() {
             if (btn) btn.click();
           }}
         >
-          <div className="shrink-0 w-8 h-8 flex items-center justify-center [&_.cl-userButtonTrigger]:!w-8 [&_.cl-userButtonTrigger]:!h-8 [&_.cl-avatarBox]:!w-8 [&_.cl-avatarBox]:!h-8">
+          <div className="shrink-0 w-8 h-8 flex items-center justify-center [&_.cl-userButtonTrigger]:w-8! [&_.cl-userButtonTrigger]:h-8! [&_.cl-avatarBox]:w-8! [&_.cl-avatarBox]:h-8!">
             <UserButton
               appearance={{
                 elements: {
@@ -248,7 +248,6 @@ export default function Sidebar() {
           </aside>
         </div>
       )}
-
     </>
   );
 }

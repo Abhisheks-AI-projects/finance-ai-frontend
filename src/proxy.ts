@@ -6,7 +6,7 @@ export const proxy = clerkMiddleware(async (auth, request) => {
 
   // Redirect signed-in users away from landing page to home
   if (userId && request.nextUrl.pathname === "/") {
-    return NextResponse.redirect(new URL("/chat", request.url));
+    return NextResponse.redirect(new URL("/home", request.url));
   }
 
   // Redirect old sign-in/sign-up pages to landing
@@ -19,7 +19,7 @@ export const proxy = clerkMiddleware(async (auth, request) => {
     return NextResponse.redirect(new URL("/transactions", request.url));
   }
   if (request.nextUrl.pathname.startsWith("/dashboard/chat")) {
-    return NextResponse.redirect(new URL("/chat", request.url));
+    return NextResponse.redirect(new URL("/home", request.url));
   }
 });
 

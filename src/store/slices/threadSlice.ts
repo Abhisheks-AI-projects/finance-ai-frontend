@@ -1,4 +1,4 @@
-import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, PayloadAction, ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
 import api from "@/lib/api";
 import type { Message } from "@/lib/types";
 import { MESSAGE_TYPE } from "@/lib/constants";
@@ -85,6 +85,142 @@ export const sendMessage = createAsyncThunk(
     return response.data;
   }
 );
+
+// SSE helper to parse streamed lines
+function parseSSELines(text: string): Array<Record<string, unknown>> {
+  const results: Array<Record<string, unknown>> = [];
+  for (const line of text.split("\n")) {
+    if (!line.startsWith("data: ")) continue;
+    try {
+      results.push(JSON.parse(line.slice(6)));
+    } catch {
+      // skip non-JSON lines
+    }
+  }
+  return results;
+}
+
+// Trigger AI response (streaming) — call from any component
+export function triggerAIResponseThunk(
+  messageId: string,
+  threadId: string,
+  getToken: () => Promise<string | null>,
+  onFinally?: () => void,
+) {
+  return async (dispatch: ThunkDispatch<unknown, unknown, UnknownAction>) => {
+    dispatch(setStreaming(true));
+
+    try {
+      const token = await getToken();
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+      const response = await fetch(`${apiUrl}/thread/trigger-ai-response`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ message_id: messageId, thread_id: threadId }),
+      });
+
+      if (!response.ok) throw new Error("Failed to get AI response");
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+      let fullContent = "";
+
+      if (reader) {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const text = decoder.decode(value);
+          for (const parsed of parseSSELines(text)) {
+            if (parsed.content) {
+              fullContent += parsed.content as string;
+              dispatch(appendStreamContent(parsed.content as string));
+            }
+          }
+        }
+      }
+
+      if (fullContent) {
+        dispatch(addMessage({
+          message_id: Date.now().toString(),
+          message_type: MESSAGE_TYPE.AI,
+          content: fullContent,
+          timestamp: new Date().toISOString(),
+        }));
+      }
+    } catch (error) {
+      console.error("Streaming error:", error);
+      dispatch(addMessage({
+        message_id: Date.now().toString(),
+        message_type: MESSAGE_TYPE.AI,
+        content: "Sorry, I encountered an error. Please try again.",
+        timestamp: new Date().toISOString(),
+      }));
+    } finally {
+      dispatch(setStreaming(false));
+      onFinally?.();
+    }
+  };
+}
+
+// Send message via SSE — returns messageId
+export function sendMessageSSEThunk(
+  threadId: string,
+  message: string,
+  getToken: () => Promise<string | null>,
+) {
+  return async (dispatch: ThunkDispatch<unknown, unknown, UnknownAction>): Promise<{ messageId: string; status: number }> => {
+    const token = await getToken();
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+    const response = await fetch(`${apiUrl}/thread/send-message`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        thread_id: threadId,
+        message,
+        message_type: MESSAGE_TYPE.USER,
+      }),
+    });
+
+    if (!response.ok) {
+      return { messageId: "", status: response.status };
+    }
+
+    const reader = response.body?.getReader();
+    const decoder = new TextDecoder();
+    let messageId = "";
+
+    if (reader) {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const text = decoder.decode(value);
+        for (const parsed of parseSSELines(text)) {
+          if (parsed.event_type === "message_added") {
+            const msg = parsed.message as Message;
+            dispatch(addMessage(msg));
+            messageId = msg.message_id;
+          }
+          if (parsed.event_type === "thread_title_generated") {
+            dispatch(updateThreadTitle({
+              threadId,
+              title: parsed.title as string,
+            }));
+          }
+        }
+      }
+    }
+
+    return { messageId, status: 200 };
+  };
+}
 
 const threadSlice = createSlice({
   name: "thread",

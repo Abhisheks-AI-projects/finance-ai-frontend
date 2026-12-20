@@ -31,20 +31,29 @@ export default function BillingPage() {
       {/* Current Plan */}
       <div>
         <p className="text-xs text-foreground/70 font-semibold uppercase tracking-wider mb-3">Current Plan</p>
-        <div className={`rounded-xl p-4 flex items-center justify-between ${isPro ? "bg-primary text-white" : "bg-secondary"}`}>
+        <div
+          className="rounded-xl p-4 flex items-center justify-between"
+          style={{
+            background: isPro ? "rgba(255,247,237,0.7)" : "var(--secondary)",
+            border: isPro ? "1px solid rgba(249,115,22,0.2)" : undefined,
+          }}
+        >
           <div className="flex items-center gap-3">
-            <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${isPro ? "bg-white/20" : "bg-white"}`}>
+            <div
+              className="w-9 h-9 rounded-lg flex items-center justify-center"
+              style={isPro ? { background: "rgba(249,115,22,0.12)" } : {}}
+            >
               {isPro ? (
-                <Crown className="w-4.5 h-4.5 text-white" />
+                <Crown className="w-4.5 h-4.5" style={{ color: "#f97316" }} />
               ) : (
                 <Zap className="w-4.5 h-4.5 text-muted" />
               )}
             </div>
             <div>
-              <p className="text-sm font-semibold">
+              <p className="text-sm font-semibold" style={isPro ? { color: "#9a3412" } : {}}>
                 {isPro ? "Pro" : "Free"}
               </p>
-              <p className={`text-xs ${isPro ? "text-white/60" : "text-muted"}`}>
+              <p className="text-xs" style={{ color: isPro ? "#c2410c" : "var(--muted)" }}>
                 {isPro && planExpiresAt
                   ? `Renews ${new Date(planExpiresAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}`
                   : isPro
@@ -54,7 +63,10 @@ export default function BillingPage() {
             </div>
           </div>
           {isPro ? (
-            <span className="text-xs font-medium bg-white/20 px-2.5 py-1 rounded-full">₹299/mo</span>
+            <span
+              className="text-xs font-medium px-2.5 py-1 rounded-full"
+              style={{ background: "rgba(249,115,22,0.12)", color: "#f97316" }}
+            >₹299/mo</span>
           ) : (
             <button
               onClick={() => dispatch(openUpgrade())}
