@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { TrendingUp, ShoppingCart, Wallet, BarChart3 } from "lucide-react";
+import InitiatingChatLoader from "@/components/chat/initiating-chat-loader";
 import ChatInput from "@/components/chat/chat-input";
 import UpgradeStrip from "@/components/chat/upgrade-strip";
 import { LIMIT_TYPE } from "@/lib/constants";
@@ -40,12 +41,18 @@ export default function HomePage() {
   } = useChat();
   const dispatch = useAppDispatch();
   const [prefill, setPrefill] = useState("");
+  const [initiating, setInitiating] = useState(false);
 
   const handleSend = async (message: string) => {
-    if (streaming) return;
+    if (streaming || initiating) return;
+
+    setInitiating(true);
 
     const threadId = await createThred();
-    if (!threadId) return;
+    if (!threadId) {
+      setInitiating(false);
+      return;
+    }
 
     dispatch(setTitleLoading(true));
     navigateToThread(threadId);
@@ -53,11 +60,16 @@ export default function HomePage() {
     const messageId = await sendMessage(threadId, message);
     if (!messageId) {
       dispatch(setTitleLoading(false));
+      setInitiating(false);
       return;
     }
 
     triggerAIResponse(messageId, threadId);
   };
+
+  if (initiating) {
+    return <InitiatingChatLoader />;
+  }
 
   return (
     <div className="flex-1 flex flex-col min-h-0">

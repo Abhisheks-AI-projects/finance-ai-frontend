@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useCallback, useState } from "react";
 import { useParams } from "next/navigation";
-import { Menu, Loader2, Sparkles, RotateCcw } from "lucide-react";
+import { Menu, Sparkles, RotateCcw } from "lucide-react";
 import { useMobileNav } from "@/components/layout/mobile-nav-context";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useAuthReady } from "@/components/auth-sync";
@@ -14,8 +14,10 @@ import {
 import { useChat } from "@/hooks/useChat";
 import DotsLoader from "@/components/chat/dots-loader";
 import AiIcon from "@/components/chat/animated-ai-icon";
+import InitiatingChatLoader from "@/components/chat/initiating-chat-loader";
 import ChatMessage from "@/components/chat/chat-message";
 import ChatInput from "@/components/chat/chat-input";
+import ChatSkeleton from "@/components/chat/chat-skeleton";
 import UpgradeStrip from "@/components/chat/upgrade-strip";
 import { PLANS, MESSAGE_TYPE, LIMIT_TYPE } from "@/lib/constants";
 import { openUpgrade } from "@/store/slices/modalSlice";
@@ -56,6 +58,7 @@ export default function ThreadPage() {
       dispatch(fetchThreadData(threadId));
     }
   }, [threadId, authReady, dispatch, currentThreadId]);
+
 
   useEffect(() => {
     if (streaming && !streamingContent) {
@@ -143,11 +146,12 @@ export default function ThreadPage() {
   };
 
   if (loading) {
-    return (
-      <div className="flex-1 flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-primary animate-spin" />
-      </div>
-    );
+    return <ChatSkeleton />;
+  }
+
+  // New thread with no messages yet — show full-page loader matching home page position
+  if (titleLoading && messages.length === 0 && !streaming) {
+    return <InitiatingChatLoader />;
   }
 
   return (

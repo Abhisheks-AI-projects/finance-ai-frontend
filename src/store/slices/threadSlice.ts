@@ -281,6 +281,8 @@ const threadSlice = createSlice({
       // fetchThreadData
       .addCase(fetchThreadData.pending, (state) => {
         state.loading = true;
+        state.messages = [];
+        state.streamingContent = "";
       })
       .addCase(fetchThreadData.fulfilled, (state, action) => {
         state.loading = false;
