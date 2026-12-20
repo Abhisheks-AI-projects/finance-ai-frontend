@@ -46,7 +46,7 @@ export default function TransactionsPage() {
   }
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 p-4 md:p-6">
+    <div className="flex-1 flex flex-col min-h-0 p-4 md:p-6 overflow-auto">
       {/* Header */}
       <div className="flex flex-row items-center justify-between gap-2 md:gap-3 shrink-0">
         <div>
