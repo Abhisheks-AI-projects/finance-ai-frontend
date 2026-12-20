@@ -119,7 +119,7 @@ export default function Sidebar() {
 
       {/* Chat History */}
       <div className="flex-1 overflow-y-auto px-3 py-2">
-        {threadsLoading ? (
+        {threadsLoading && threads.length === 0 ? (
           <div className="space-y-0.5">
             <p className="text-[11px] font-medium text-muted uppercase tracking-wider px-3 py-2">
               Recent Chats
@@ -188,6 +188,7 @@ export default function Sidebar() {
         <div
           className="flex items-center gap-3 cursor-pointer"
           onClick={(e) => {
+            if ((e.target as HTMLElement).closest(".cl-userButtonPopoverCard, .cl-modalContent, .cl-userProfile-root")) return;
             const btn = e.currentTarget.querySelector("button");
             if (btn) btn.click();
           }}
@@ -209,7 +210,9 @@ export default function Sidebar() {
                 <UserButton.Action
                   label={isPro ? "Your Plan" : "Upgrade Plan"}
                   labelIcon={<Zap className="w-4 h-4" />}
-                  onClick={() => dispatch(openUpgrade())}
+                  onClick={() => {
+                    dispatch(openUpgrade());
+                  }}
                 />
                 <UserButton.Action
                   label="Billing"

@@ -6,10 +6,12 @@ import { useAppSelector } from "@/store/hooks";
 import { PLANS } from "@/lib/constants";
 
 const placeholders = [
-  "I spent ₹500 on groceries today",
-  "Show my expenses this month",
-  "Add ₹3000 salary income for October",
-  "What's my total spending this week?",
+  "Paid ₹200 for auto rickshaw today",
+  "How much did I spend on food this week?",
+  "Add ₹3,000 salary income for December",
+  "Compare my spending last month vs this month",
+  "Show my top 5 expense categories",
+  "I spent ₹1,200 on electricity bill",
 ];
 
 interface ChatInputProps {

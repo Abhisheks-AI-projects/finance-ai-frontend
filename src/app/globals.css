@@ -175,6 +175,24 @@ body {
   box-shadow: none !important;
 }
 
+/* Clerk UserProfile custom page — stretch to fill */
+.cl-page,
+.cl-profilePage,
+.cl-scrollBox,
+.cl-pageScrollBox {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+}
+
+.cl-profilePage > div,
+.cl-pageScrollBox > div {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+}
+
 /* Clerk popover polish */
 .cl-userButtonPopoverCard {
   backdrop-filter: blur(12px) !important;

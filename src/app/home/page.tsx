@@ -11,16 +11,16 @@ import { setTitleLoading } from "@/store/slices/threadSlice";
 
 const suggestions = [
   {
+    text: "Set this month's budget to ₹15,000",
+    icon: Wallet,
+    color: "text-green-500",
+    bg: "bg-green-50",
+  },
+  {
     text: "I spent ₹500 on groceries today",
     icon: ShoppingCart,
     color: "text-orange-500",
     bg: "bg-orange-50",
-  },
-  {
-    text: "Add income of ₹3000 salary for October",
-    icon: Wallet,
-    color: "text-green-500",
-    bg: "bg-green-50",
   },
   {
     text: "Show my transactions this month",

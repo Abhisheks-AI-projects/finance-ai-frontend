@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Crown, Loader2, RotateCcw, Zap } from "lucide-react";
+import { useClerk } from "@clerk/nextjs";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchUserMetadata } from "@/store/slices/authSlice";
 import { fetchBilling, resetToFree } from "@/store/slices/billingSlice";
@@ -10,6 +11,7 @@ import { openUpgrade } from "@/store/slices/modalSlice";
 
 export default function BillingPage() {
   const dispatch = useAppDispatch();
+  const { closeUserProfile } = useClerk();
   const user = useAppSelector((state) => state.auth.user);
   const { planExpiresAt, payments, loading, resetting } = useAppSelector((state) => state.billing);
   const isPro = user?.plan === PLANS.PRO;
@@ -20,14 +22,38 @@ export default function BillingPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-5 h-5 animate-spin text-muted" />
+      <div className="flex flex-col min-h-[400px] animate-pulse">
+        {/* Current Plan skeleton */}
+        <div>
+          <div className="h-3 w-24 bg-black/5 rounded mb-3" />
+          <div className="rounded-xl p-4 bg-black/[0.03]">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-black/5" />
+                <div className="space-y-2">
+                  <div className="h-3.5 w-16 bg-black/5 rounded" />
+                  <div className="h-3 w-36 bg-black/5 rounded" />
+                </div>
+              </div>
+              <div className="h-7 w-20 bg-black/5 rounded-full" />
+            </div>
+          </div>
+        </div>
+
+        {/* Payment History skeleton */}
+        <div className="mt-8">
+          <div className="h-3 w-32 bg-black/5 rounded mb-3" />
+          <div className="space-y-3">
+            <div className="h-3.5 w-full bg-black/5 rounded" />
+            <div className="h-3.5 w-3/4 bg-black/5 rounded" />
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-[400px]">
+    <div className="flex flex-col h-full min-h-[400px]">
       {/* Current Plan */}
       <div>
         <p className="text-xs text-foreground/70 font-semibold uppercase tracking-wider mb-3">Current Plan</p>
@@ -69,7 +95,10 @@ export default function BillingPage() {
             >₹299/mo</span>
           ) : (
             <button
-              onClick={() => dispatch(openUpgrade())}
+              onClick={() => {
+                closeUserProfile();
+                dispatch(openUpgrade());
+              }}
               className="text-xs font-semibold bg-primary text-white px-3.5 py-1.5 rounded-full hover:opacity-90 transition-colors cursor-pointer"
             >
               Upgrade
@@ -123,14 +152,13 @@ export default function BillingPage() {
 
       {/* QA: Reset to Free */}
       <div className="border-t border-dashed border-border pt-3 mt-auto">
-        <p className="text-[10px] text-muted uppercase tracking-wider mb-2">QA / Testing</p>
         <button
           onClick={async () => {
             await dispatch(resetToFree());
             dispatch(fetchUserMetadata());
           }}
           disabled={resetting}
-          className="inline-flex items-center gap-1.5 text-xs text-danger font-medium hover:underline cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-danger border border-danger/20 bg-danger/5 hover:bg-danger/10 px-3 py-1.5 rounded-full cursor-pointer transition-colors disabled:opacity-50"
         >
           {resetting ? <Loader2 className="w-3 h-3 animate-spin" /> : <RotateCcw className="w-3 h-3" />}
           Reset to Free Plan
