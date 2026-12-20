@@ -177,11 +177,9 @@ a[href*="go.clerk.com"] {
 
 .cl-userButtonAvatarBox,
 .cl-avatarBox.cl-userButtonAvatarBox {
-  width: 40px !important;
-  height: 40px !important;
+  border-radius: 50% !important;
 }
 
 .cl-avatarImage.cl-userButtonAvatarImage {
-  width: 40px !important;
-  height: 40px !important;
+  border-radius: 50% !important;
 }

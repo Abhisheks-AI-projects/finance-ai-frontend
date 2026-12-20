@@ -10,17 +10,15 @@ import {
 } from "lucide-react";
 import { useAppDispatch } from "@/store/hooks";
 import { openSignIn, openSignUp } from "@/store/slices/modalSlice";
-import SignInModal from "@/components/modals/SignInModal";
-import SignUpModal from "@/components/modals/SignUpModal";
+import AuthModal from "@/components/modals/AuthModal";
 
-export default function HomePage() {
+export default function LandingPage() {
   const dispatch = useAppDispatch();
 
   return (
     <div className="md:h-dvh flex flex-col bg-background md:overflow-hidden">
       {/* Auth Modals */}
-      <SignInModal />
-      <SignUpModal />
+      <AuthModal />
 
       {/* Navbar */}
       <nav className="shrink-0 sticky top-0 z-50 bg-background/70 backdrop-blur-xl" style={{ boxShadow: "0 4px 20px rgba(249,115,22,0.08)" }}>
@@ -66,7 +64,7 @@ export default function HomePage() {
             </div>
 
             {/* Heading */}
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 font-[family-name:var(--font-lora)] italic leading-[1.1]">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4 font-(family-name:--font-lora) italic leading-[1.1]">
               Manage Your Money
               <br />
               <span className="not-italic" style={{ color: "#f97316" }}>Through Conversation</span>

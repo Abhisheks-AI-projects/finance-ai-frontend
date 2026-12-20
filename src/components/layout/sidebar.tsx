@@ -192,10 +192,13 @@ export default function Sidebar() {
             if (btn) btn.click();
           }}
         >
-          <div className="shrink-0 w-8 h-8 flex items-center justify-center [&_.cl-userButtonTrigger]:w-8! [&_.cl-userButtonTrigger]:h-8! [&_.cl-avatarBox]:w-8! [&_.cl-avatarBox]:h-8!">
+          <div className="shrink-0 w-8 h-8 overflow-hidden rounded-full [&_.cl-userButtonTrigger]:w-8! [&_.cl-userButtonTrigger]:h-8! [&_.cl-userButtonTrigger]:p-0! [&_.cl-avatarBox]:w-8! [&_.cl-avatarBox]:h-8! [&_.cl-avatarImage]:w-8! [&_.cl-avatarImage]:h-8!">
             <UserButton
               appearance={{
                 elements: {
+                  avatarBox: "rounded-full! border-none! outline-none! ring-0! shadow-none!",
+                  avatarImage: "rounded-full! border-none! outline-none!",
+                  userButtonTrigger: "rounded-full! border-none! outline-none! shadow-none! ring-0! p-0!",
                   userButtonPopoverFooter: "hidden",
                   userProfileModalFooter: "hidden",
                   footer: "hidden",

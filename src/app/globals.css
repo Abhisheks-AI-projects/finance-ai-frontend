@@ -160,6 +160,21 @@ body {
   display: none !important;
 }
 
+/* Clerk avatar — force round on first render */
+.cl-avatarBox,
+.cl-avatarImage,
+.cl-userButtonAvatarBox,
+.cl-userButtonAvatarImage,
+[data-clerk-component] img[src*="clerk"],
+[data-clerk-component] img[src*="gravatar"],
+[data-clerk-component] img[src*="avatar"] {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 /* Clerk popover polish */
 .cl-userButtonPopoverCard {
   backdrop-filter: blur(12px) !important;
