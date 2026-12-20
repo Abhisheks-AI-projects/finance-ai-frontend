@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, KeyboardEvent } from "react";
-import { Send } from "lucide-react";
+import { Send, Crown, Sparkles } from "lucide-react";
+import { useAppSelector } from "@/store/hooks";
+import { PLANS } from "@/lib/constants";
 
 const placeholders = [
   "I spent ₹500 on groceries today",
@@ -15,9 +17,12 @@ interface ChatInputProps {
   disabled?: boolean;
   prefill?: string;
   onPrefillConsumed?: () => void;
+  upgradeStrip?: React.ReactNode;
 }
 
-export default function ChatInput({ onSend, disabled, prefill, onPrefillConsumed }: ChatInputProps) {
+export default function ChatInput({ onSend, disabled, prefill, onPrefillConsumed, upgradeStrip }: ChatInputProps) {
+  const authUser = useAppSelector((state) => state.auth.user);
+  const isPro = authUser?.plan === PLANS.PRO;
   const [input, setInput] = useState("");
   const [focused, setFocused] = useState(false);
   const [placeholder, setPlaceholder] = useState("");
@@ -91,16 +96,22 @@ export default function ChatInput({ onSend, disabled, prefill, onPrefillConsumed
 
   return (
     <div className="px-3 md:px-4 pb-4 md:pb-6 pt-2 shrink-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, #fdfbf8 30%)" }}>
-      <div className="max-w-3xl mx-auto pointer-events-auto">
+      <div className="max-w-3xl mx-auto pointer-events-auto relative">
+        {/* Upgrade strip — touches chatbox, top rounded, bottom straight, slightly behind */}
+        {upgradeStrip && (
+          <div className="relative -mb-5 z-0">
+            {upgradeStrip}
+          </div>
+        )}
         <div
           style={{
             outline: "none",
-            border: "1px solid #E0E0E0",
+            border: "1px solid rgba(249,115,22,0.2)",
             boxShadow: focused
-              ? "0px 4px 24px rgba(0,0,0,0.10), 0px 0px 16px 6px rgba(0,100,255,0.06)"
-              : "0px 2px 12px rgba(0,0,0,0.08), 0px 1px 4px rgba(0,0,0,0.04)",
+              ? "0px 4px 24px rgba(249,115,22,0.12), 0px 0px 16px 6px rgba(249,115,22,0.06)"
+              : "0px 2px 12px rgba(249,115,22,0.1), 0px 1px 4px rgba(249,115,22,0.05)",
           }}
-          className="relative flex flex-col justify-between gap-[6px] w-full min-h-[100px] md:min-h-[120px] rounded-2xl md:rounded-3xl p-3 md:p-4 bg-white transition-all duration-200"
+          className="relative z-10 flex flex-col justify-between gap-[6px] w-full min-h-[100px] md:min-h-[120px] rounded-2xl md:rounded-3xl p-3 md:p-4 bg-white transition-all duration-200"
         >
           <div className="relative w-full">
             <textarea
@@ -122,7 +133,17 @@ export default function ChatInput({ onSend, disabled, prefill, onPrefillConsumed
               </span>
             )}
           </div>
-          <div className="flex items-center justify-end">
+          <div className="flex items-center justify-between">
+            <span
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider rounded-lg px-4 py-[10px]"
+              style={{
+                color: "#f97316",
+                background: "rgba(249,115,22,0.08)",
+              }}
+            >
+              {isPro ? <Crown className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
+              {isPro ? "Pro" : "Free"}
+            </span>
             <button
               onClick={handleSend}
               disabled={disabled || !input.trim()}

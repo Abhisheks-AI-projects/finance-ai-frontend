@@ -36,18 +36,18 @@ export default function DashboardPage() {
   return (
     <div className="flex-1 p-4 md:p-6 space-y-5 md:space-y-7">
       {/* Welcome */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-[#1A1A1A] to-[#333333] rounded-2xl p-5 md:p-7">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl p-5 md:p-7" style={{ background: "linear-gradient(135deg, #ffedd5, #fff7ed, #fffbf5)" }}>
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold" style={{ color: "#9a3412" }}>
             Welcome back{user?.name ? `, ${user.name}` : ""} 👋
           </h1>
-          <p className="text-white/60 text-sm mt-1">
+          <p className="text-sm mt-1" style={{ color: "#c2410c" }}>
             Here&apos;s your financial overview
           </p>
         </div>
         <Link
           href="/chat"
-          className="inline-flex items-center gap-2 bg-white text-[#1A1A1A] font-medium text-sm px-4 py-2.5 rounded-full hover:bg-white/90 transition-colors"
+          className="inline-flex items-center gap-2 bg-white font-medium text-sm px-4 py-2.5 rounded-full hover:bg-white/90 transition-colors" style={{ color: "#f97316", border: "1.5px solid #f97316" }}
         >
           <MessageSquare className="w-4 h-4" />
           Chat with AI

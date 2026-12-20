@@ -151,6 +151,15 @@ body {
   font-weight: 700 !important;
 }
 
+/* Hide Clerk branding footer */
+.cl-footerItem,
+.cl-footer,
+.cl-userButtonPopoverFooter,
+[data-clerk-dev-mode-overlay],
+[data-clerk-dev-mode-notice] {
+  display: none !important;
+}
+
 @keyframes slide-in {
   from { transform: translateX(-100%); }
   to { transform: translateX(0); }

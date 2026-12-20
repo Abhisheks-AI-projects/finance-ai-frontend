@@ -7,7 +7,15 @@ import { AuthSyncProvider } from "@/components/auth-sync";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      appearance={{
+        elements: {
+          footer: "hidden",
+          footerAction: "hidden",
+          userButtonPopoverFooter: "hidden",
+        },
+      }}
+    >
       <Provider store={store}>
         <AuthSyncProvider>{children}</AuthSyncProvider>
       </Provider>

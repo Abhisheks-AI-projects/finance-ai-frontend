@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import api from "@/lib/api";
 import type { Message } from "@/lib/types";
+import { MESSAGE_TYPE } from "@/lib/constants";
 
 interface ThreadListItem {
   thread_id: string;
@@ -51,9 +52,19 @@ export const fetchThreadData = createAsyncThunk(
 
 export const createThread = createAsyncThunk(
   "thread/createThread",
-  async () => {
-    const response = await api.post("/thread/create-thread");
-    return response.data;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.post("/thread/create-thread");
+      return response.data;
+    } catch (err) {
+      if (err && typeof err === "object" && "response" in err) {
+        const axiosErr = err as { response: { status: number; data: { detail?: string } } };
+        if (axiosErr.response.status === 403) {
+          return rejectWithValue({ status: 403, message: axiosErr.response.data.detail || "Chat limit reached" });
+        }
+      }
+      throw err;
+    }
   }
 );
 
@@ -69,7 +80,7 @@ export const sendMessage = createAsyncThunk(
     const response = await api.post("/thread/send-message", {
       thread_id: threadId,
       message,
-      message_type: "user",
+      message_type: MESSAGE_TYPE.USER,
     });
     return response.data;
   }
@@ -167,7 +178,7 @@ const threadSlice = createSlice({
       .addCase(sendMessage.fulfilled, (state, action) => {
         const msg: Message = {
           message_id: action.payload.message?.message_id || Date.now().toString(),
-          message_type: "user",
+          message_type: MESSAGE_TYPE.USER,
           content: action.meta.arg.message,
           timestamp: new Date().toISOString(),
         };

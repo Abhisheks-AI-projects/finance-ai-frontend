@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UserButton, useUser, useAuth } from "@clerk/nextjs";
+import BillingPage from "@/components/billing/billing-page";
+import { openUpgrade } from "@/store/slices/modalSlice";
 import {
   LayoutDashboard,
   MessageSquare,
@@ -12,12 +14,16 @@ import {
   Plus,
   Loader2,
   X,
+  Crown,
+  CreditCard,
+  Zap,
 } from "lucide-react";
 import { clsx } from "clsx";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchThreads, clearThread } from "@/store/slices/threadSlice";
 import { useAuthReady } from "@/components/auth-sync";
 import { useMobileNav } from "./mobile-nav-context";
+import { PLANS } from "@/lib/constants";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -30,6 +36,8 @@ export default function Sidebar() {
   const dispatch = useAppDispatch();
   const authReady = useAuthReady();
   const { threads, threadsLoading } = useAppSelector((state) => state.thread);
+  const authUser = useAppSelector((state) => state.auth.user);
+  const isPro = authUser?.plan === PLANS.PRO;
   const { isOpen, close } = useMobileNav();
 
   const { isSignedIn } = useAuth();
@@ -173,12 +181,49 @@ export default function Sidebar() {
             if (btn) btn.click();
           }}
         >
-          <div className="shrink-0 w-10 h-10 flex items-center justify-center">
-            <UserButton />
+          <div className="shrink-0 w-8 h-8 flex items-center justify-center [&_.cl-userButtonTrigger]:!w-8 [&_.cl-userButtonTrigger]:!h-8 [&_.cl-avatarBox]:!w-8 [&_.cl-avatarBox]:!h-8">
+            <UserButton
+              appearance={{
+                elements: {
+                  userButtonPopoverFooter: "hidden",
+                  userProfileModalFooter: "hidden",
+                  footer: "hidden",
+                },
+              }}
+            >
+              <UserButton.MenuItems>
+                <UserButton.Action
+                  label={isPro ? "Your Plan" : "Upgrade Plan"}
+                  labelIcon={<Zap className="w-4 h-4" />}
+                  onClick={() => dispatch(openUpgrade())}
+                />
+                <UserButton.Action
+                  label="Billing"
+                  labelIcon={<CreditCard className="w-4 h-4" />}
+                  open="billing"
+                />
+              </UserButton.MenuItems>
+              <UserButton.UserProfilePage
+                label="Billing"
+                labelIcon={<CreditCard className="w-4 h-4" />}
+                url="billing"
+              >
+                <BillingPage />
+              </UserButton.UserProfilePage>
+            </UserButton>
           </div>
-          <span className="text-sm text-foreground font-medium truncate">
-            {user?.fullName || user?.firstName || "Account"}
-          </span>
+          <div className="min-w-0 flex flex-col justify-center">
+            <span className="text-sm text-foreground font-medium truncate leading-tight">
+              {user?.fullName || user?.firstName || "Account"}
+            </span>
+            <span
+              className="text-[10px] font-semibold uppercase tracking-wider inline-flex items-center gap-1 leading-tight mt-0.5"
+              style={{ color: "#f97316" }}
+            >
+              <Crown className="w-3 h-3" />
+              {isPro ? "Pro" : "Free"}
+            </span>
+          </div>
         </div>
       </div>
     </>
@@ -203,6 +248,7 @@ export default function Sidebar() {
           </aside>
         </div>
       )}
+
     </>
   );
 }

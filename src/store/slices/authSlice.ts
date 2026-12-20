@@ -30,6 +30,11 @@ const authSlice = createSlice({
       state.user = null;
       state.error = null;
     },
+    setPlan: (state, action) => {
+      if (state.user) {
+        state.user.plan = action.payload;
+      }
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -48,5 +53,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { clearAuth } = authSlice.actions;
+export const { clearAuth, setPlan } = authSlice.actions;
 export default authSlice.reducer;

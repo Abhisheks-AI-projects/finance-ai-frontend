@@ -1,8 +1,13 @@
 "use client";
 
+import { useEffect } from "react";
 import Sidebar from "./sidebar";
 import MobileHeader from "./mobile-header";
 import { MobileNavProvider } from "./mobile-nav-context";
+import { useAppDispatch } from "@/store/hooks";
+import { fetchUserMetadata } from "@/store/slices/authSlice";
+import { useAuthReady } from "@/components/auth-sync";
+import UpgradeModal from "@/components/modals/UpgradeModal";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -11,6 +16,14 @@ interface AppShellProps {
 }
 
 export default function AppShell({ children, mobileTitle, hideMobileHeader }: AppShellProps) {
+  const dispatch = useAppDispatch();
+  const authReady = useAuthReady();
+
+  useEffect(() => {
+    if (authReady) {
+      dispatch(fetchUserMetadata());
+    }
+  }, [authReady, dispatch]);
   return (
     <MobileNavProvider>
       <div className="flex h-screen bg-background overflow-hidden">
@@ -20,6 +33,7 @@ export default function AppShell({ children, mobileTitle, hideMobileHeader }: Ap
           {children}
         </main>
       </div>
+      <UpgradeModal />
     </MobileNavProvider>
   );
 }

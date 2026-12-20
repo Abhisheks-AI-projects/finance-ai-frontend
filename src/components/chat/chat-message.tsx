@@ -4,11 +4,13 @@ import { User } from "lucide-react";
 import AiIcon from "./animated-ai-icon";
 import DotsLoader from "./dots-loader";
 import { clsx } from "clsx";
+import { MESSAGE_TYPE } from "@/lib/constants";
 import ReactMarkdown, { Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { MessageType } from "@/lib/constants";
 
 interface ChatMessageProps {
-  type: "user" | "ai";
+  type: MessageType;
   content: string;
   isStreaming?: boolean;
 }
@@ -99,10 +101,10 @@ export default function ChatMessage({
     <div
       className={clsx(
         "flex gap-3 px-4 py-3",
-        type === "user" ? "justify-end" : "justify-start",
+        type === MESSAGE_TYPE.USER ? "justify-end" : "justify-start",
       )}
     >
-      {type === "ai" && (
+      {type === MESSAGE_TYPE.AI && (
         <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0 mt-0.5">
           <AiIcon size={18} animated={isStreaming} />
         </div>
@@ -111,12 +113,12 @@ export default function ChatMessage({
       <div
         className={clsx(
           "rounded-2xl px-4 py-3 text-[15px] leading-[22px] border",
-          type === "user"
+          type === MESSAGE_TYPE.USER
             ? "max-w-[85%] md:max-w-[70%] bg-user-bubble border-border text-foreground rounded-br-md"
             : "w-full bg-transparent border-0 text-foreground !p-0",
         )}
       >
-        {type === "ai" ? (
+        {type === MESSAGE_TYPE.AI ? (
           <>
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}

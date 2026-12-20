@@ -1,6 +1,6 @@
 export interface Message {
   message_id: string;
-  message_type: "user" | "ai";
+  message_type: MessageType;
   content: string;
   timestamp: string;
 }
@@ -26,8 +26,19 @@ export interface Transaction {
   created_at: string | null;
 }
 
+export interface UserLimits {
+  max_chats: number;
+  max_messages_per_chat: number;
+  chats_used: number;
+  can_create_chat: boolean;
+}
+
+import { PlanType, MessageType } from "./constants";
+
 export interface UserMetadata {
   user_id: string;
   email: string;
   name: string;
+  plan: PlanType;
+  limits: UserLimits;
 }

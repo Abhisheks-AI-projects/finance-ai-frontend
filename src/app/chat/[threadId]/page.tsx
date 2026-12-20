@@ -20,6 +20,9 @@ import DotsLoader from "@/components/chat/dots-loader";
 import AiIcon from "@/components/chat/animated-ai-icon";
 import ChatMessage from "@/components/chat/chat-message";
 import ChatInput from "@/components/chat/chat-input";
+import UpgradeStrip from "@/components/chat/upgrade-strip";
+import { PLANS, MESSAGE_TYPE, LIMIT_TYPE } from "@/lib/constants";
+import { openUpgrade } from "@/store/slices/modalSlice";
 
 export default function ThreadPage() {
   const params = useParams();
@@ -29,10 +32,14 @@ export default function ThreadPage() {
   const authReady = useAuthReady();
   const { currentThreadId, threads, messages, streaming, streamingContent, loading, titleLoading } =
     useAppSelector((state) => state.thread);
+  const user = useAppSelector((state) => state.auth.user);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const retryTimerRef = useRef<NodeJS.Timeout | null>(null);
   const [showRetry, setShowRetry] = useState(false);
+  const [limitHit, setLimitHit] = useState(false);
   const { open } = useMobileNav();
+
+  const isPro = user?.plan === PLANS.PRO;
 
   const currentThread = threads.find((t) => t.thread_id === threadId);
   const threadTitle = currentThread?.title || "New Chat";
@@ -41,7 +48,7 @@ export default function ThreadPage() {
   const canRetry =
     showRetry &&
     !streaming &&
-    lastMessage?.message_type === "user";
+    lastMessage?.message_type === MESSAGE_TYPE.USER;
 
   // Load thread data when auth is ready (skip if already loaded from /chat page)
   useEffect(() => {
@@ -71,7 +78,7 @@ export default function ThreadPage() {
 
   // show retry if last message is user message and older than 5 seconds
   useEffect(() => {
-    if (streaming || !lastMessage || lastMessage.message_type !== "user") {
+    if (streaming || !lastMessage || lastMessage.message_type !== MESSAGE_TYPE.USER) {
       setShowRetry(false);
       return;
     }
@@ -143,7 +150,7 @@ export default function ThreadPage() {
           dispatch(
             addMessage({
               message_id: Date.now().toString(),
-              message_type: "ai",
+              message_type: MESSAGE_TYPE.AI,
               content: fullContent,
               timestamp: new Date().toISOString(),
             })
@@ -154,7 +161,7 @@ export default function ThreadPage() {
         dispatch(
           addMessage({
             message_id: Date.now().toString(),
-            message_type: "ai",
+            message_type: MESSAGE_TYPE.AI,
             content: "Sorry, I encountered an error. Please try again.",
             timestamp: new Date().toISOString(),
           })
@@ -177,7 +184,7 @@ export default function ThreadPage() {
   }, []);
 
   const handleRetry = useCallback(() => {
-    if (!lastMessage || lastMessage.message_type !== "user") return;
+    if (!lastMessage || lastMessage.message_type !== MESSAGE_TYPE.USER) return;
     setShowRetry(false);
     triggerAIResponse(lastMessage.message_id, threadId);
   }, [lastMessage, threadId, triggerAIResponse]);
@@ -202,10 +209,16 @@ export default function ThreadPage() {
         body: JSON.stringify({
           thread_id: threadId,
           message,
-          message_type: "user",
+          message_type: MESSAGE_TYPE.USER,
         }),
       });
 
+      if (response.status === 403) {
+        setLimitHit(true);
+        dispatch(openUpgrade());
+        dispatch(setTitleLoading(false));
+        return;
+      }
       if (!response.ok) throw new Error("Failed to send message");
 
       const reader = response.body?.getReader();
@@ -301,7 +314,7 @@ export default function ThreadPage() {
             )}
             {streaming && streamingContent && (
               <ChatMessage
-                type="ai"
+                type={MESSAGE_TYPE.AI}
                 content={streamingContent}
                 isStreaming
               />
@@ -327,7 +340,13 @@ export default function ThreadPage() {
       <ChatInput
         onSend={handleSend}
         disabled={streaming || loading}
+        upgradeStrip={
+          !isPro && !loading && currentThreadId === threadId ? (
+            <UpgradeStrip type={LIMIT_TYPE.HIT_MESSAGE_LIMIT} />
+          ) : undefined
+        }
       />
+
     </div>
   );
 }

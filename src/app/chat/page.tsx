@@ -13,7 +13,10 @@ import {
   setTitleLoading,
   updateThreadTitle,
 } from "@/store/slices/threadSlice";
+import { fetchUserMetadata } from "@/store/slices/authSlice";
 import ChatInput from "@/components/chat/chat-input";
+import UpgradeStrip from "@/components/chat/upgrade-strip";
+import { MESSAGE_TYPE, LIMIT_TYPE } from "@/lib/constants";
 
 const suggestions = [
   { text: "I spent ₹500 on groceries today", icon: ShoppingCart, color: "text-orange-500", bg: "bg-orange-50" },
@@ -87,7 +90,7 @@ export default function ChatPage() {
           dispatch(
             addMessage({
               message_id: Date.now().toString(),
-              message_type: "ai",
+              message_type: MESSAGE_TYPE.AI,
               content: fullContent,
               timestamp: new Date().toISOString(),
             })
@@ -98,7 +101,7 @@ export default function ChatPage() {
         dispatch(
           addMessage({
             message_id: Date.now().toString(),
-            message_type: "ai",
+            message_type: MESSAGE_TYPE.AI,
             content: "Sorry, I encountered an error. Please try again.",
             timestamp: new Date().toISOString(),
           })
@@ -116,6 +119,9 @@ export default function ChatPage() {
     // Create thread first
     const threadResult = await dispatch(createThread());
     if (!createThread.fulfilled.match(threadResult)) {
+      if (threadResult.payload && typeof threadResult.payload === "object" && "status" in threadResult.payload && threadResult.payload.status === 403) {
+        dispatch(fetchUserMetadata());
+      }
       return;
     }
 
@@ -135,10 +141,15 @@ export default function ChatPage() {
       body: JSON.stringify({
         thread_id: threadId,
         message,
-        message_type: "user",
+        message_type: MESSAGE_TYPE.USER,
       }),
     });
 
+    if (response.status === 403) {
+      dispatch(setTitleLoading(false));
+      dispatch(fetchUserMetadata());
+      return;
+    }
     if (!response.ok) {
       dispatch(setTitleLoading(false));
       return;
@@ -208,7 +219,13 @@ export default function ChatPage() {
           ))}
         </div>
       </div>
-      <ChatInput onSend={handleSend} disabled={streaming} prefill={prefill} onPrefillConsumed={() => setPrefill("")} />
+      <ChatInput
+        onSend={handleSend}
+        disabled={streaming}
+        prefill={prefill}
+        onPrefillConsumed={() => setPrefill("")}
+        upgradeStrip={<UpgradeStrip type={LIMIT_TYPE.HIT_CHAT_LIMIT} />}
+      />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import authReducer from "./slices/authSlice";
 import threadReducer from "./slices/threadSlice";
 import transactionReducer from "./slices/transactionSlice";
 import modalReducer from "./slices/modalSlice";
+import billingReducer from "./slices/billingSlice";
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ export const store = configureStore({
     thread: threadReducer,
     transaction: transactionReducer,
     modal: modalReducer,
+    billing: billingReducer,
   },
 });
 

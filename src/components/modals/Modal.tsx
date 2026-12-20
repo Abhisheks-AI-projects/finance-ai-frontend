@@ -8,6 +8,7 @@ interface ModalProps {
   onClose: () => void;
   children: React.ReactNode;
   showCloseButton?: boolean;
+  maxWidth?: string;
 }
 
 const Modal = ({
@@ -15,6 +16,7 @@ const Modal = ({
   onClose,
   children,
   showCloseButton = true,
+  maxWidth = "530px",
 }: ModalProps) => {
   useEffect(() => {
     if (isOpen) {
@@ -40,7 +42,7 @@ const Modal = ({
       className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-end md:items-center justify-center z-50"
       onClick={handleOverlayClick}
     >
-      <div className="relative bg-card shadow-2xl w-full rounded-t-3xl rounded-b-none md:rounded-3xl md:w-[90vw] md:max-w-[530px]">
+      <div className="relative bg-card shadow-2xl w-full rounded-t-3xl rounded-b-none md:rounded-3xl md:w-[90vw] max-h-[90vh] overflow-y-auto" style={{ maxWidth }}>
         {showCloseButton && (
           <button
             onClick={onClose}
