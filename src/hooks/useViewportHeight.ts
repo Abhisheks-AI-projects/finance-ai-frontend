@@ -1,31 +1,44 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, RefObject } from "react";
 
 /**
- * Sets a CSS custom property --vh on <html> that tracks the visual viewport height.
- * On iOS Safari, this correctly shrinks when the keyboard opens,
- * unlike dvh/svh which don't update reliably.
+ * On iOS, the browser scrolls the page when keyboard opens, hiding the header.
+ * This hook:
+ * 1. Sets container height to visualViewport.height (actual visible area)
+ * 2. Forces window.scrollTo(0,0) to prevent iOS page scroll
+ * 3. Returns a ref to attach to the container
  */
-export function useViewportHeight() {
-  useEffect(() => {
-    const viewport = window.visualViewport;
-    if (!viewport) return;
+export function useViewportHeight(): RefObject<HTMLDivElement | null> {
+  const ref = useRef<HTMLDivElement>(null);
 
-    const update = () => {
-      document.documentElement.style.setProperty(
-        "--vh",
-        `${viewport.height}px`
-      );
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+
+    const onScroll = () => {
+      window.scrollTo(0, 0);
     };
 
-    viewport.addEventListener("resize", update);
-    viewport.addEventListener("scroll", update);
+    const update = () => {
+      if (ref.current) {
+        ref.current.style.height = `${vv.height}px`;
+      }
+      // Prevent iOS from scrolling page up
+      window.scrollTo(0, 0);
+    };
+
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    window.addEventListener("scroll", onScroll);
     update();
 
     return () => {
-      viewport.removeEventListener("resize", update);
-      viewport.removeEventListener("scroll", update);
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  return ref;
 }
