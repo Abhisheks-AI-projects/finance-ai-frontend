@@ -8,6 +8,7 @@ import { useAppDispatch } from "@/store/hooks";
 import { fetchUserMetadata } from "@/store/slices/authSlice";
 import { useAuthReady } from "@/components/auth-sync";
 import UpgradeModal from "@/components/modals/UpgradeModal";
+import { useViewportHeight } from "@/hooks/useViewportHeight";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -22,6 +23,7 @@ export default function AppShell({
 }: AppShellProps) {
   const dispatch = useAppDispatch();
   const authReady = useAuthReady();
+  useViewportHeight();
 
   useEffect(() => {
     if (authReady) {
@@ -30,7 +32,7 @@ export default function AppShell({
   }, [authReady, dispatch]);
   return (
     <MobileNavProvider>
-      <div className="flex h-dvh bg-background overflow-hidden">
+      <div className="fixed inset-0 flex bg-background overflow-hidden" style={{ height: "var(--vh, 100dvh)" }}>
         <Sidebar />
         <main className="flex-1 flex flex-col min-h-0">
           {!hideMobileHeader && <MobileHeader title={mobileTitle} />}
