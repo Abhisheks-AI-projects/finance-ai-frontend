@@ -83,9 +83,9 @@ export default function Sidebar() {
         <Link
           href="/home"
           onClick={handleNewChat}
-          className="btn-primary flex items-center gap-2 w-full pl-3!"
+          className="btn-primary group flex items-center gap-2 w-full pl-3!"
         >
-          <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+          <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:rotate-90">
             <Plus className="w-3.5 h-3.5" strokeWidth={3} />
           </span>
           Start New Chat

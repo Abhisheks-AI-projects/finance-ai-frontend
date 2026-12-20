@@ -18,49 +18,58 @@ function formatDate(dateStr: string) {
 export default function BudgetCard({ budget }: { budget: Budget }) {
   const percentSpent = Math.min((budget.spent / budget.amount) * 100, 100);
   const isOverBudget = budget.spent > budget.amount;
+  const isWarning = percentSpent > 80 && !isOverBudget;
+
+  const barColor = isOverBudget ? "#ef4444" : isWarning ? "#f59e0b" : "#10b981";
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-6">
+    <div className="bg-card border border-border rounded-2xl p-5 md:p-6">
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center">
-            <Target className="w-5 h-5 text-primary" />
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center"
+            style={{ background: "rgba(249,115,22,0.1)" }}
+          >
+            <Target className="w-5 h-5" style={{ color: "#f97316" }} />
           </div>
           <div>
-            <h2 className="text-lg font-semibold">Your {new Date(budget.start_date).toLocaleDateString("en-IN", { month: "long" })} Budget</h2>
-            <p className="text-xs text-muted">
+            <h2 className="text-base font-semibold text-foreground">
+              {new Date(budget.start_date).toLocaleDateString("en-IN", { month: "long" })} Budget
+            </h2>
+            <p className="text-[11px] text-muted">
               {formatDate(budget.start_date)} — {formatDate(budget.end_date)}
             </p>
           </div>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold">
+          <p className="text-xl md:text-2xl font-bold tabular-nums">
             ₹{budget.amount.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
           </p>
-          <p className="text-xs text-muted">Total Budget</p>
+          <p className="text-[11px] text-muted">Total Budget</p>
         </div>
       </div>
 
       {/* Progress bar */}
-      <div className="w-full h-2.5 bg-secondary rounded-full overflow-hidden mb-4">
+      <div className="relative w-full h-2 bg-secondary rounded-full overflow-hidden mb-1.5">
         <div
-          className={`h-full rounded-full transition-all duration-500 ${
-            isOverBudget ? "bg-danger" : percentSpent > 80 ? "bg-yellow-500" : "bg-accent"
-          }`}
-          style={{ width: `${percentSpent}%` }}
+          className="h-full rounded-full transition-all duration-700 ease-out"
+          style={{ width: `${percentSpent}%`, background: barColor }}
         />
       </div>
+      <p className="text-[10px] text-muted text-right mb-4 tabular-nums">
+        {Math.round(percentSpent)}% used
+      </p>
 
-      <div className="flex justify-between text-sm">
+      <div className="flex justify-between items-end">
         <div>
-          <p className="text-xs text-muted mb-0.5">Spent</p>
-          <p className={`font-semibold ${isOverBudget ? "text-danger" : "text-foreground"}`}>
+          <p className="text-[11px] text-muted mb-0.5">Spent</p>
+          <p className="text-sm font-semibold tabular-nums" style={{ color: isOverBudget ? "#ef4444" : undefined }}>
             ₹{budget.spent.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
           </p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-muted mb-0.5">{isOverBudget ? "Over by" : "Remaining"}</p>
-          <p className={`font-semibold ${isOverBudget ? "text-danger" : "text-accent"}`}>
+          <p className="text-[11px] text-muted mb-0.5">{isOverBudget ? "Over by" : "Remaining"}</p>
+          <p className="text-sm font-semibold tabular-nums" style={{ color: isOverBudget ? "#ef4444" : "#10b981" }}>
             ₹{isOverBudget
               ? (budget.spent - budget.amount).toLocaleString("en-IN", { maximumFractionDigits: 0 })
               : budget.remaining.toLocaleString("en-IN", { maximumFractionDigits: 0 })}
