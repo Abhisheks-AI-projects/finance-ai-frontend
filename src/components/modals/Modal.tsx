@@ -43,7 +43,7 @@ const Modal = ({
       onClick={handleOverlayClick}
     >
       <div
-        className="relative bg-card w-full rounded-t-2xl md:rounded-2xl max-h-[92vh] overflow-y-auto animate-[slide-up_200ms_ease-out]"
+        className="relative bg-card w-full rounded-t-2xl md:rounded-2xl max-h-[80vh] md:max-h-[92vh] overflow-y-auto animate-[slide-up_200ms_ease-out]"
         style={{ maxWidth, boxShadow: "0 24px 48px rgba(0,0,0,0.12)" }}
       >
         {showCloseButton && (

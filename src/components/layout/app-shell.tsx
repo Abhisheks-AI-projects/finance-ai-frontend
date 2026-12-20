@@ -32,7 +32,7 @@ export default function AppShell({
   }, [authReady, dispatch]);
   return (
     <MobileNavProvider>
-      <div ref={containerRef} className="fixed top-0 left-0 right-0 flex bg-background overflow-hidden" style={{ height: "100dvh" }}>
+      <div ref={containerRef} className="flex bg-background overflow-hidden" style={{ height: "100dvh" }}>
         <Sidebar />
         <main className="flex-1 flex flex-col min-h-0">
           {!hideMobileHeader && <MobileHeader title={mobileTitle} />}
