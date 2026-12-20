@@ -6,26 +6,37 @@ import { useEffect, useRef, RefObject } from "react";
  * On iOS, the browser scrolls the page when keyboard opens, hiding the header.
  * This hook:
  * 1. Sets container height to visualViewport.height (actual visible area)
- * 2. Forces window.scrollTo(0,0) to prevent iOS page scroll
+ * 2. Only prevents scroll when keyboard is open (not always — allows pull-to-refresh)
  * 3. Returns a ref to attach to the container
  */
 export function useViewportHeight(): RefObject<HTMLDivElement | null> {
   const ref = useRef<HTMLDivElement>(null);
+  const keyboardOpenRef = useRef(false);
 
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return;
 
+    const fullHeight = vv.height;
+
     const onScroll = () => {
-      window.scrollTo(0, 0);
+      // Only prevent scroll when keyboard is open
+      if (keyboardOpenRef.current) {
+        window.scrollTo(0, 0);
+      }
     };
 
     const update = () => {
+      // Keyboard is open if viewport shrunk significantly (>100px)
+      keyboardOpenRef.current = vv.height < fullHeight - 100;
+
       if (ref.current) {
         ref.current.style.height = `${vv.height}px`;
       }
-      // Prevent iOS from scrolling page up
-      window.scrollTo(0, 0);
+
+      if (keyboardOpenRef.current) {
+        window.scrollTo(0, 0);
+      }
     };
 
     vv.addEventListener("resize", update);

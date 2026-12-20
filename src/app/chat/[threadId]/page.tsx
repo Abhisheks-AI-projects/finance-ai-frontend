@@ -16,8 +16,8 @@ import DotsLoader from "@/components/chat/dots-loader";
 import AiIcon from "@/components/chat/animated-ai-icon";
 import InitiatingChatLoader from "@/components/chat/initiating-chat-loader";
 import ChatMessage from "@/components/chat/chat-message";
+import { MessagesSkeleton } from "@/components/chat/chat-skeleton";
 import ChatInput from "@/components/chat/chat-input";
-import ChatSkeleton from "@/components/chat/chat-skeleton";
 import UpgradeStrip from "@/components/chat/upgrade-strip";
 import { PLANS, MESSAGE_TYPE, LIMIT_TYPE } from "@/lib/constants";
 import { openUpgrade } from "@/store/slices/modalSlice";
@@ -145,11 +145,7 @@ export default function ThreadPage() {
     }
   };
 
-  if (loading) {
-    return <ChatSkeleton />;
-  }
-
-  // New thread with no messages yet — show full-page loader matching home page position
+  // New thread with no messages yet — show full-page loader
   if (titleLoading && messages.length === 0 && !streaming) {
     return <InitiatingChatLoader />;
   }
@@ -167,14 +163,16 @@ export default function ThreadPage() {
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-primary hidden md:block" />
           <h1 className="text-sm font-semibold truncate max-w-50 md:max-w-md">
-            {titleLoading ? <DotsLoader /> : threadTitle}
+            {titleLoading && !currentThread?.title ? <DotsLoader /> : threadTitle}
           </h1>
         </div>
       </header>
 
       {/* Messages - only this scrolls */}
       <div className="flex-1 overflow-y-auto min-h-0">
-        {messages.length === 0 && !streaming ? (
+        {loading ? (
+          <MessagesSkeleton />
+        ) : messages.length === 0 && !streaming ? (
           <div className="flex-1" />
         ) : (
           <div className="max-w-3xl mx-auto py-4">
