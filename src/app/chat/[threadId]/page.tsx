@@ -158,7 +158,7 @@ export default function ThreadPage() {
     <div className="flex-1 flex flex-col min-h-0">
       {/* Top Nav */}
       <header
-        className="h-14 bg-[#fdfbf8] flex items-center px-4 md:px-5 shrink-0"
+        className="h-14 bg-[#fdfbf8] flex items-center px-4 md:px-5 shrink-0 sticky top-0 z-20"
         style={{ boxShadow: "0px 1px 4px rgba(0,0,0,0.03)" }}
       >
         <button onClick={open} className="md:hidden p-1.5 text-foreground mr-2">

@@ -10,5 +10,5 @@ export default async function HomeLayout({
   const { userId } = await auth();
   if (!userId) redirect("/");
 
-  return <AppShell hideMobileHeader>{children}</AppShell>;
+  return <AppShell>{children}</AppShell>;
 }
