@@ -22,7 +22,6 @@ const lora = Lora({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  interactiveWidget: "resizes-visual",
 };
 
 export const metadata: Metadata = {
