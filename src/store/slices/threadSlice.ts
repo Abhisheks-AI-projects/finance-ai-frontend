@@ -27,7 +27,7 @@ const initialState: ThreadState = {
   currentThreadId: null,
   messages: [],
   loading: false,
-  threadsLoading: false,
+  threadsLoading: true,
   streaming: false,
   streamingContent: "",
   titleLoading: false,

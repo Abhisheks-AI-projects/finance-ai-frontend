@@ -61,7 +61,7 @@ export default function HomePage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0">
-      <div className="flex-1 flex flex-col items-center justify-center text-center p-4 md:p-6">
+      <div className="flex-1 flex flex-col items-center justify-center text-center p-4 md:p-6 min-h-0 overflow-auto">
         <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
           <TrendingUp className="w-8 h-8 text-primary" />
         </div>
@@ -93,6 +93,7 @@ export default function HomePage() {
         prefill={prefill}
         onPrefillConsumed={() => setPrefill("")}
         upgradeStrip={<UpgradeStrip type={LIMIT_TYPE.HIT_CHAT_LIMIT} />}
+        floatingStrip
       />
     </div>
   );

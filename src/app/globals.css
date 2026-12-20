@@ -160,6 +160,16 @@ body {
   display: none !important;
 }
 
+/* Clerk popover polish */
+.cl-userButtonPopoverCard {
+  backdrop-filter: blur(12px) !important;
+  scale: 0.9 !important;
+  transform-origin: bottom left !important;
+}
+.cl-userButtonPopoverActionButton:active {
+  transform: scale(0.98) !important;
+}
+
 @keyframes slide-in {
   from { transform: translateX(-100%); }
   to { transform: translateX(0); }

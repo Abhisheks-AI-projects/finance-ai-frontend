@@ -18,9 +18,10 @@ interface ChatInputProps {
   prefill?: string;
   onPrefillConsumed?: () => void;
   upgradeStrip?: React.ReactNode;
+  floatingStrip?: boolean;
 }
 
-export default function ChatInput({ onSend, disabled, prefill, onPrefillConsumed, upgradeStrip }: ChatInputProps) {
+export default function ChatInput({ onSend, disabled, prefill, onPrefillConsumed, upgradeStrip, floatingStrip }: ChatInputProps) {
   const authUser = useAppSelector((state) => state.auth.user);
   const isPro = authUser?.plan === PLANS.PRO;
   const [input, setInput] = useState("");
@@ -97,9 +98,9 @@ export default function ChatInput({ onSend, disabled, prefill, onPrefillConsumed
   return (
     <div className="px-3 md:px-4 pb-4 md:pb-6 pt-2 shrink-0 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, #fdfbf8 30%)" }}>
       <div className="max-w-3xl mx-auto pointer-events-auto relative">
-        {/* Upgrade strip — touches chatbox, top rounded, bottom straight, slightly behind */}
+        {/* Upgrade strip */}
         {upgradeStrip && (
-          <div className="relative -mb-5 z-0">
+          <div className={floatingStrip ? "absolute bottom-full left-0 right-0 z-0 -mb-5" : "relative -mb-5 z-0"}>
             {upgradeStrip}
           </div>
         )}
@@ -136,9 +137,12 @@ export default function ChatInput({ onSend, disabled, prefill, onPrefillConsumed
           <div className="flex items-center justify-between">
             <span
               className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider rounded-lg px-4 py-[10px]"
-              style={{
+              style={isPro ? {
                 color: "#f97316",
                 background: "rgba(249,115,22,0.08)",
+              } : {
+                color: "#6B7280",
+                background: "rgba(107,114,128,0.08)",
               }}
             >
               {isPro ? <Crown className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
